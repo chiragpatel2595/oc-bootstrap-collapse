@@ -18,6 +18,6 @@ class Collapses extends Controller
     public function __construct()
     {
         parent::__construct();
-        BackendMenu::setContext('ChiragPatel.BootstrapCollapse', 'collapses', 'collapses');
+        BackendMenu::setContext('ChiragPatel.BootstrapCollapse', 'bootstrapcollapse', 'collapses');
     }
 }

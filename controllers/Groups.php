@@ -18,6 +18,6 @@ class Groups extends Controller
     public function __construct()
     {
         parent::__construct();
-        BackendMenu::setContext('ChiragPatel.BootstrapCollapse', 'collapses', 'groups');
+        BackendMenu::setContext('ChiragPatel.BootstrapCollapse', 'bootstrapcollapse', 'groups');
     }
 }
