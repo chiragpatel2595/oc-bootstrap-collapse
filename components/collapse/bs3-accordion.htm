@@ -1,0 +1,27 @@
+{% if collapses|length > 0 %}
+<div class="panel-group" id="{{ accordionId }}" role="tablist" aria-multiselectable="true">
+    {% for collapse in collapses %}
+    <div class="panel panel-default">
+        <div class="panel-heading" role="tab" id="{{ accordionId }}-heading-{{ collapse.id }}">
+            <h4 class="panel-title">
+                <a role="button" data-toggle="collapse" data-parent="#{{ accordionId }}"
+                   href="#{{ accordionId }}-collapse-{{ collapse.id }}"
+                   aria-expanded="{{ loop.first ? 'true' : 'false' }}"
+                   aria-controls="{{ accordionId }}-collapse-{{ collapse.id }}"
+                   {% if not loop.first %}class="collapsed"{% endif %}>
+                    {% if collapse.icon %}<i class="{{ collapse.icon }}"></i> {% endif %}{{ collapse.title }}
+                </a>
+            </h4>
+        </div>
+        <div id="{{ accordionId }}-collapse-{{ collapse.id }}"
+             class="panel-collapse collapse{{ loop.first ? ' in' : '' }}"
+             role="tabpanel"
+             aria-labelledby="{{ accordionId }}-heading-{{ collapse.id }}">
+            <div class="panel-body">
+                {{ collapse.description|raw }}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}

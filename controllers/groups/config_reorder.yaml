@@ -1,0 +1,5 @@
+title: Reorder Groups
+nameFrom: name
+modelClass: ChiragPatel\BootstrapCollapse\Models\Group
+toolbar:
+    buttons: reorder_toolbar

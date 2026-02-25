@@ -3,3 +3,8 @@
 1.0.2:
     - 'Created table chiragpatel_bootstrapcollapse_collapses'
     - builder_table_create_chiragpatel_bootstrapcollapse_collapses.php
+2.0.0:
+    - 'v2: OctoberCMS v3/v4 support, Bootstrap 3/4/5 markup, collapse groups, icons'
+    - create_groups_table.php
+    - update_collapses_table_v2.php
+    - seed_default_group.php

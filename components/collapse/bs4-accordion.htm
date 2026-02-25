@@ -1,0 +1,29 @@
+{% if collapses|length > 0 %}
+<div class="accordion" id="{{ accordionId }}">
+    {% for collapse in collapses %}
+    <div class="card">
+        <div class="card-header" id="{{ accordionId }}-heading-{{ collapse.id }}">
+            <h5 class="mb-0">
+                <button class="btn btn-link{{ not loop.first ? ' collapsed' : '' }}"
+                        type="button"
+                        data-toggle="collapse"
+                        data-target="#{{ accordionId }}-collapse-{{ collapse.id }}"
+                        aria-expanded="{{ loop.first ? 'true' : 'false' }}"
+                        aria-controls="{{ accordionId }}-collapse-{{ collapse.id }}"
+                        data-parent="#{{ accordionId }}">
+                    {% if collapse.icon %}<i class="{{ collapse.icon }}"></i> {% endif %}{{ collapse.title }}
+                </button>
+            </h5>
+        </div>
+        <div id="{{ accordionId }}-collapse-{{ collapse.id }}"
+             class="collapse{{ loop.first ? ' show' : '' }}"
+             aria-labelledby="{{ accordionId }}-heading-{{ collapse.id }}"
+             data-parent="#{{ accordionId }}">
+            <div class="card-body">
+                {{ collapse.description|raw }}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}

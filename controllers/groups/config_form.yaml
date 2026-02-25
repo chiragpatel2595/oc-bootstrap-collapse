@@ -1,0 +1,10 @@
+name: chiragpatel.bootstrapcollapse::lang.groups.backend_name
+form: $/chiragpatel/bootstrapcollapse/models/group/fields.yaml
+modelClass: ChiragPatel\BootstrapCollapse\Models\Group
+defaultRedirect: chiragpatel/bootstrapcollapse/groups
+create:
+    redirect: 'chiragpatel/bootstrapcollapse/groups/update/:id'
+    redirectClose: chiragpatel/bootstrapcollapse/groups
+update:
+    redirect: chiragpatel/bootstrapcollapse/groups
+    redirectClose: chiragpatel/bootstrapcollapse/groups

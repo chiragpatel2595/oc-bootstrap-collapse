@@ -1,0 +1,6 @@
+scopes:
+    group:
+        label: chiragpatel.bootstrapcollapse::lang.collapses.group
+        modelClass: ChiragPatel\BootstrapCollapse\Models\Group
+        nameFrom: name
+        type: group

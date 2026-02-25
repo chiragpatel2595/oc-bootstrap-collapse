@@ -3,28 +3,21 @@
 use Model;
 use October\Rain\Database\Traits\Sortable;
 
-/**
- * Model
- */
 class Collapse extends Model
 {
     use \October\Rain\Database\Traits\Validation;
-    
     use \October\Rain\Database\Traits\SoftDelete;
-
     use Sortable;
 
-    protected $dates = ['deleted_at','created_at','updated_at'];
+    public $table = 'chiragpatel_bootstrapcollapse_collapses';
 
-    /**
-     * @var array Validation rules
-     */
+    protected $fillable = ['title', 'description', 'sort_order', 'group_id', 'icon'];
+
     public $rules = [
+        'title' => 'required',
     ];
 
-    protected $fillable = ['title','description','sort_order'];
-    /**
-     * @var string The database table used by the model.
-     */
-    public $table = 'chiragpatel_bootstrapcollapse_collapses';
+    public $belongsTo = [
+        'group' => [Group::class],
+    ];
 }

@@ -1,0 +1,26 @@
+{% if collapses|length > 0 %}
+<div class="accordion" id="{{ accordionId }}">
+    {% for collapse in collapses %}
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="{{ accordionId }}-heading-{{ collapse.id }}">
+            <button class="accordion-button{{ not loop.first ? ' collapsed' : '' }}"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#{{ accordionId }}-collapse-{{ collapse.id }}"
+                    aria-expanded="{{ loop.first ? 'true' : 'false' }}"
+                    aria-controls="{{ accordionId }}-collapse-{{ collapse.id }}">
+                {% if collapse.icon %}<i class="{{ collapse.icon }}"></i>&nbsp;{% endif %}{{ collapse.title }}
+            </button>
+        </h2>
+        <div id="{{ accordionId }}-collapse-{{ collapse.id }}"
+             class="accordion-collapse collapse{{ loop.first ? ' show' : '' }}"
+             aria-labelledby="{{ accordionId }}-heading-{{ collapse.id }}"
+             data-bs-parent="#{{ accordionId }}">
+            <div class="accordion-body">
+                {{ collapse.description|raw }}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}

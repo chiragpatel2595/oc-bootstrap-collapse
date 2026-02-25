@@ -1,32 +1,37 @@
 <?php namespace ChiragPatel\BootstrapCollapse\Components;
 
 use Cms\Classes\ComponentBase;
+use ChiragPatel\BootstrapCollapse\Models\Collapse as CollapseModel;
+use ChiragPatel\BootstrapCollapse\Models\Group;
 
 class Collapse extends ComponentBase
 {
     public $collapses;
-    public $sortBy;
-    public $sortType;
-    public $perPage;
 
     public function componentDetails()
     {
         return [
             'name' => 'chiragpatel.bootstrapcollapse::lang.component.title',
-            'description' => 'chiragpatel.bootstrapcollapse::lang.component.description'
+            'description' => 'chiragpatel.bootstrapcollapse::lang.component.description',
         ];
     }
 
     public function defineProperties()
     {
         return [
-            'addBootstrap' => [
-                'title' => 'chiragpatel.bootstrapcollapse::lang.properties.add_bootstrap.title',
-                'description' => 'chiragpatel.bootstrapcollapse::lang.properties.add_bootstrap.note',
+            'bootstrapVersion' => [
+                'title' => 'chiragpatel.bootstrapcollapse::lang.properties.bootstrap_version.title',
+                'description' => 'chiragpatel.bootstrapcollapse::lang.properties.bootstrap_version.note',
                 'type' => 'dropdown',
-                'placeholder' => 'Select Bootstrap Version',
-                'default' => 'none',
-                'options' => ['none' => 'Already Using', 'bootstrap3' => 'Bootstrap 3', 'bootstrap4' => 'Bootstrap 4'],
+                'default' => '5',
+                'options' => ['3' => 'Bootstrap 3', '4' => 'Bootstrap 4', '5' => 'Bootstrap 5'],
+                'showExternalParam' => false,
+            ],
+            'group' => [
+                'title' => 'chiragpatel.bootstrapcollapse::lang.properties.group.title',
+                'description' => 'chiragpatel.bootstrapcollapse::lang.properties.group.note',
+                'type' => 'dropdown',
+                'default' => '',
                 'showExternalParam' => false,
             ],
             'sortBy' => [
@@ -41,7 +46,7 @@ class Collapse extends ComponentBase
                     'updated_at-asc' => 'Date modified Ascending',
                     'updated_at-desc' => 'Date modified Descending',
                     'sort_order-asc' => 'Sort Order',
-                ]
+                ],
             ],
             'pagination' => [
                 'title' => 'chiragpatel.bootstrapcollapse::lang.properties.pagination.title',
@@ -55,52 +60,72 @@ class Collapse extends ComponentBase
                 'type' => 'string',
                 'default' => '15',
                 'showExternalParam' => false,
-
-            ]
+            ],
         ];
     }
 
-    public function init()
+    public function getGroupOptions()
     {
-        if ($this->property('addBootstrap') == 'bootstrap3') {
-            $this->addCss('/plugins/chiragpatel/bootstrapcollapse/assets/bootstrap3/css/bootstrap.min.css', 'ChiragPatel.BootstrapCollapse');
-            $this->addJs('/plugins/chiragpatel/bootstrapcollapse/assets/bootstrap3/js/bootstrap.min.js', 'ChiragPatel.BootstrapCollapse');
-        };
-
-        if ($this->property('addBootstrap') == 'bootstrap4') {
-            $this->addCss('/plugins/chiragpatel/bootstrapcollapse/assets/bootstrap4/css/bootstrap.min.css', 'ChiragPatel.BootstrapCollapse');
-            $this->addJs('/plugins/chiragpatel/bootstrapcollapse/assets/bootstrap4/js/bootstrap.min.js', 'ChiragPatel.BootstrapCollapse');
-        }
-
-        if (!empty($this->property('sortBy'))) {
-            $sorting = explode('-', $this->property('sortBy'));
-            $this->sortBy = $sorting[0];
-            $this->sortType = $sorting[1];
-        }
-
-        if (!empty($this->property('collapsesPerPage'))) {
-            $this->perPage = $this->property('collapsesPerPage');
-        }
+        return ['' => '- All Groups -'] + Group::where('is_active', true)
+            ->orderBy('sort_order')
+            ->pluck('name', 'id')
+            ->toArray();
     }
 
     public function onRun()
     {
-        if (!empty($this->property('pagination'))) {
-            $this->page['collapses'] = $this->collapses = $this->loadCollapses($this->property('collapsesPerPage'), 1);
-        } else {
-            $this->page['collapses'] = $this->collapses = \ChiragPatel\BootstrapCollapse\Models\Collapse::where('is_active', true)->orderBy($this->sortBy, $this->sortType)->get();
-        }
-    }
+        list($sortField, $sortDirection) = $this->parseSorting();
 
-    public function loadCollapses($perPage, $page)
-    {
-        $collapses = \ChiragPatel\BootstrapCollapse\Models\Collapse::where('is_active', true)->orderBy($this->sortBy, $this->sortType)->paginate($perPage, $page);
-        return $collapses;
+        $query = $this->buildQuery($sortField, $sortDirection);
+
+        if (!empty($this->property('pagination'))) {
+            $this->page['collapses'] = $this->collapses = $query->paginate(
+                $this->property('collapsesPerPage', 15),
+                1
+            );
+        } else {
+            $this->page['collapses'] = $this->collapses = $query->get();
+        }
+
+        $this->page['bootstrapVersion'] = $this->property('bootstrapVersion', '5');
+        $this->page['accordionId'] = 'accordion-' . $this->id;
     }
 
     public function onPageChange()
     {
-        $page = post('page');
-        $this->page['collapses'] = $this->collapses = $this->loadCollapses($this->perPage, $page);
+        list($sortField, $sortDirection) = $this->parseSorting();
+
+        $query = $this->buildQuery($sortField, $sortDirection);
+
+        $page = (int) post('page');
+
+        $this->page['collapses'] = $this->collapses = $query->paginate(
+            $this->property('collapsesPerPage', 15),
+            $page
+        );
+
+        $this->page['bootstrapVersion'] = $this->property('bootstrapVersion', '5');
+        $this->page['accordionId'] = 'accordion-' . $this->id;
+    }
+
+    protected function parseSorting()
+    {
+        $sortBy = $this->property('sortBy', 'title-asc');
+        $parts = explode('-', $sortBy);
+
+        return [$parts[0], $parts[1] ?? 'asc'];
+    }
+
+    protected function buildQuery($sortField, $sortDirection)
+    {
+        $query = CollapseModel::where('is_active', true)
+            ->orderBy($sortField, $sortDirection);
+
+        $groupId = $this->property('group');
+        if (!empty($groupId)) {
+            $query->where('group_id', $groupId);
+        }
+
+        return $query;
     }
 }

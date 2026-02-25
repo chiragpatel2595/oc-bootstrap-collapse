@@ -1,0 +1,7 @@
+{
+    "name": "chiragpatel/bootstrapcollapse",
+    "type": "october-plugin",
+    "require": {
+        "composer/installers": "~1.0 || ~2.0"
+    }
+}

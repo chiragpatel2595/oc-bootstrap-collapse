@@ -1,0 +1,22 @@
+fields:
+    name:
+        label: chiragpatel.bootstrapcollapse::lang.groups.name
+        span: left
+        type: text
+    code:
+        label: chiragpatel.bootstrapcollapse::lang.groups.code
+        span: right
+        type: text
+        preset:
+            field: name
+            type: slug
+    description:
+        label: chiragpatel.bootstrapcollapse::lang.groups.description
+        span: full
+        type: textarea
+        size: small
+    is_active:
+        label: chiragpatel.bootstrapcollapse::lang.groups.is_active
+        span: left
+        default: 1
+        type: switch

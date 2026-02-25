@@ -1,0 +1,13 @@
+columns:
+    name:
+        label: chiragpatel.bootstrapcollapse::lang.groups.name
+        type: text
+    code:
+        label: chiragpatel.bootstrapcollapse::lang.groups.code
+        type: text
+    is_active:
+        label: chiragpatel.bootstrapcollapse::lang.groups.is_active
+        type: switch
+    updated_at:
+        label: chiragpatel.bootstrapcollapse::lang.collapses.updated_at
+        type: datetime

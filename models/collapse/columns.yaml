@@ -2,6 +2,13 @@ columns:
     title:
         label: chiragpatel.bootstrapcollapse::lang.collapses.title
         type: text
+    group:
+        label: chiragpatel.bootstrapcollapse::lang.collapses.group
+        relation: group
+        select: name
+    is_active:
+        label: chiragpatel.bootstrapcollapse::lang.collapses.is_active
+        type: switch
     updated_at:
         label: chiragpatel.bootstrapcollapse::lang.collapses.updated_at
         type: datetime
